@@ -26,7 +26,7 @@ aView.move(to: ["x": 300], during: 1.0).easeInOut()
     .parallel()
 ```
 
-## Things to Look Out For
+## Delay and Wait in Parallel Actions
 
 While the two snippets below have equivalent results:
 
