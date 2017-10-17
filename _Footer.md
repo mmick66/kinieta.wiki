@@ -1,1 +1,0 @@
-![Logo Mini](https://github.com/mmick66/kinieta/blob/master/Assets/Kinieta_Logo_Mini.png)
