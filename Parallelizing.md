@@ -47,3 +47,24 @@ aView.move(to: ["x": 300], during: 1.0).easeInOut()    // 1: move
     .parallel()                                        // parallelize => (1, 2)
 ```
 In the first case from the code above, we have 3 distinct moves that will run in parallel and the wait be ignored (although it will technically still be running). In the second example we have 2 moves, the second having a delay attached to it and it will still have effect.
+
+## Selectively Combining Groups
+ 
+ What `.parallel()` does is to create an internal group with all the actions **that preceded the call** added inside. This might cause a problem when two or more parallel groups need to be run sequencially. For example:
+ 
+ ```swift
+aView.move(to: ["x": 300], during: 1.0).easeInOut() // this needs to run first,
+     .move(to: ["x": 200], during: 1.0).easeInOut() // then this...
+     .move(to: ["a": 0], during: 0.2).easeOut()     // ...parallel with this!
+     .parallel()
+```
+
+The code above will take **all three moves** and run then in parallel, esentially ignoring the first. What we wanted however is for the first move to run on its own **followed** by the other 2 in parallel. To achive this we call the `then` property as follows:
+
+ ```swift
+aView.move(to: ["x": 300], during: 1.0).easeInOut() 
+     .then        
+     .move(to: ["x": 200], during: 1.0).easeInOut() 
+     .move(to: ["a": 0], during: 0.2).easeOut()     
+     .parallel()
+```
