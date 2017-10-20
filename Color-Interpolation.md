@@ -32,6 +32,6 @@ is that we are moving linearly within the RGB cube. This might not have the resu
 
 Above we see that pure colors work well but blended ones don't to create a good mix as **we did not expect the middle of dark green and violet to be gray!** This will never affect the beginning and end colors of the interpolation of course but the mid points might be disappointing as they might contain little to no chroma value.
 
-## HCL to the rescue
+## HCL to the Rescue
 
 Interpolating in different color spaces will have different results as we will be passing from whatever colors happen to lie in between our start and end values in the given space. The creation of a color space is a scientific process as mathematical transformations of one space to another need to be created in combination with both the properties of light and the human visual system. So, long story short, we are not going to be creating our own color space any time soon. There are however spaces which are optimised not for the physics of light but for the subjective perception of color. One such space is the Hue-Chroma-Luminance (HCL) color space. The transformation from RGB to HCL and back to RGB is costly but the results are very satisfying.
