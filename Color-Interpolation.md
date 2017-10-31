@@ -34,4 +34,33 @@ Above we see that pure colors work well but blended ones don't to create a good 
 
 ## HCL to the Rescue
 
-Interpolating in different color spaces will have different results as we will be passing from whatever colors happen to lie in between our start and end values in the given space. The creation of a color space is a scientific process as mathematical transformations of one space to another need to be created in combination with both the properties of light and the human visual system. So, long story short, we are not going to be creating our own color space any time soon. There are however spaces which are optimised not for the physics of light but for the subjective perception of color. One such space is the Hue-Chroma-Luminance (HCL) color space. The transformation from RGB to HCL and back to RGB is costly but the results are very satisfying.
+Interpolating in different color spaces will have different results as we will be passing from whatever colors happen to lie in between our start and end values in the given space. The creation of a color space is a scientific process as mathematical transformations of one space to another need to be created in combination with both the properties of light and the human visual system. So, long story short, we are not going to be creating our own color space any time soon. There are however spaces which are optimised not for the physics of light but for the subjective perception of color. One such space is the Hue-Chroma-Luminance (HCL) color space. The transformation from RGB to HCL and back to RGB is costly but the results are very satisfying. The problem with HCL is that it is computationally expensive to use, as an RGB value needs to pass through a number of transformations until it is expressed in HCL and then back from that to RGB. An interesting strategy therefore is to use HLC in order to generate intermediate colors that will then be interpolated in native RGB space.
+ 
+The engine offers all 3 options as held in a static variable `Defaults.ColorInterpolation.Method` accepting an enum: 
+
+```swift
+enum ColorInterpolationMethod {
+    case Pure(space: UIColor.Components.Space)
+    case RGB_HLC_Assisted
+}
+```
+
+Use it by passing it in the AppDelegate or root controller:
+
+```swift
+Defaults.ColorInterpolation.Method = .Pure(.RGB)
+```
+
+The code above will provide for a standard RGB interpolation
+
+```swift
+Defaults.ColorInterpolation.Method = .Pure(.HCL)
+```
+
+while this will use HCL which should take up more resources. Finally
+
+```swift
+Defaults.ColorInterpolation.Method = .RGB_HLC_Assisted
+```
+
+should be the best of both worlds
