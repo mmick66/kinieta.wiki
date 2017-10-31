@@ -18,6 +18,8 @@ All easing is based on Bezier curves, which are 3rd degree functions defined by 
 
 ![Bezier Curve](https://github.com/mmick66/kinieta/blob/master/Assets/Bezier1.png)
 
+A more in depth explanation together with some of the source code is provided [here](http://blog.karmadust.com/bezier-curves/).
+
 The types provided are:
 
 ```swift
