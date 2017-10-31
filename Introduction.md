@@ -1,1 +1,0 @@
-Welcome to the Kiñeta project. It's goal is to provide the most intuitive API for creating complex animations that sequenced by decoration rather than callback hell and than hides the lower level details from the user.
