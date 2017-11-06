@@ -63,4 +63,11 @@ while this will use HCL which should take up more resources. Finally
 Defaults.ColorInterpolation.Method = .RGB_HLC_Assisted
 ```
 
-should be the best of both worlds
+should be the best of both worlds.
+
+## Futher Reading
+
+I also wrote an article about this subject at [blog.karmadust.com](http://blog.karmadust.com/interpolating-uicolors/)
+
+There is also this great articles from which I drew the most information presented here:
+[The Secrets of Colour Interpolation](https://www.alanzucconi.com/2016/01/06/colour-interpolation/)
