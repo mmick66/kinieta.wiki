@@ -16,7 +16,9 @@ aView.move(to: ["x": 300], during: 1.0).easeInOut()
     .parallel()
 ```
 
-This will start the move as the view fades to half its opacity in the first few steps and then continue half faded until it reaches to x=300.
+This will start the move as the view fades to half its opacity in the first few steps and then continue half faded until it reaches to x=300. Here is how it looks:
+
+<img src="https://github.com/mmick66/kinieta/blob/master/Assets/m1.png">
 
 If we wanted to have the fade happen at the end we must use delay
 
