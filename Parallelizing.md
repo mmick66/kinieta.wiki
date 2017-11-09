@@ -77,3 +77,4 @@ aView.move(to: ["x": 300], during: 1.0).easeInOut()
      .move(to: ["a": 0], during: 0.2).easeOut()     
      .parallel()
 ```
+<img src="https://github.com/mmick66/kinieta/blob/master/Assets/m4.png">
