@@ -18,7 +18,7 @@ aView.move(to: ["x": 300], during: 1.0).easeInOut()
 
 This will start the move as the view fades to half its opacity in the first few steps and then continue half faded until it reaches to x=300. Here is how it looks:
 
-<img src="https://github.com/mmick66/kinieta/blob/master/Assets/m1.png">
+<img src="https://github.com/mmick66/kinieta/blob/master/Assets/m0.png">
 
 If we wanted to have the fade happen at the end we must use delay
 
@@ -27,6 +27,7 @@ aView.move(to: ["x": 300], during: 1.0).easeInOut()
     .move(to: ["a": 0.5], during: 0.2).delay(for: 0.8).easeOut()   
     .parallel()
 ```
+<img src="https://github.com/mmick66/kinieta/blob/master/Assets/m1.png">
 
 ## Delay and Wait in Parallel Actions
 
@@ -48,7 +49,13 @@ aView.move(to: ["x": 300], during: 1.0).easeInOut()    // 1: move
     .move(to: ["a": 0.5], during: 0.2).delay(for: 0.8) // 2: move with delay  
     .parallel()                                        // parallelize => (1, 2)
 ```
-In the first case from the code above, we have 3 distinct moves that will run in parallel and the wait be ignored (although it will technically still be running). In the second example we have 2 moves, the second having a delay attached to it and it will still have effect.
+In the first case from the code above, we have 3 distinct moves that will run in parallel and the wait be ignored (although it will technically still be running). 
+
+<img src="https://github.com/mmick66/kinieta/blob/master/Assets/m3.png">
+
+In the second example we have 2 moves, the second having a delay attached to it and it will still have effect.
+
+<img src="https://github.com/mmick66/kinieta/blob/master/Assets/m1.png">
 
 ## Selectively Combining Groups
  
