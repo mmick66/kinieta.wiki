@@ -38,7 +38,7 @@ aView.move(to: ["x": 300], during: 1.0).delay(for: 0.5)
 aView.wait(for: 0.5).move(to: ["x": 300], during: 1.0)
 ```
 
-There is a subtle yet important difference between `wait` and `delay` which becomes apparent when parallelising the actions. That is that `wait` is considered a standalone action but `delay` becomes part of the action it is acting on.
+There is a subtle yet important difference between `wait` and `delay` which becomes apparent when parallelising the actions. That is that `wait` is considered a standalone action while `delay` is considered _part of the action it is acting on_.
 
 ```swift
 aView.move(to: ["x": 300], during: 1.0).easeInOut()   // 1: move
