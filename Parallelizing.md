@@ -53,7 +53,7 @@ In the first case from the code above, we have 3 distinct moves that will run in
 
 <img src="https://github.com/mmick66/kinieta/blob/master/Assets/m3.png">
 
-In the second example we have 2 moves, the second having a delay attached to it and it will still have effect.
+In the second example we have just 2 moves, with the second having a delay attached to it, which will keep it's effect when parallelised.
 
 <img src="https://github.com/mmick66/kinieta/blob/master/Assets/m1.png">
 
